@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>草津温泉の旅 - 旅のしおり</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5d4e37;
+            --secondary-color: #8b7355;
+            --accent-color: #c41e3a;
+            --bg-color: #faf6f0;
+            --card-bg: #ffffff;
+            --text-color: #3d3d3d;
+            --border-color: #e5ddd3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Noto Serif JP', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(93, 78, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(196, 30, 58, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        /* ヘッダー */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(93, 78, 55, 0.3);
+        }
+
+        .header::before {
+            content: '♨';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 60px;
+            opacity: 0.15;
+        }
+
+        .header::after {
+            content: '🍃';
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 40px;
+            opacity: 0.15;
+        }
+
+        .header h1 {
+            font-family: 'Noto Serif JP', serif;
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .header .date {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* タブナビゲーション */
+        .tab-nav {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: fit-content;
+            padding: 12px 8px;
+            border: none;
+            background: transparent;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(93, 78, 55, 0.3);
+        }
+
+        .tab-btn span {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        /* タブコンテンツ */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* セクション */
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* カード */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .card-meta {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+        }
+
+        /* スケジュール */
+        .schedule-day {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .day-header {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px dotted var(--border-color);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 60px;
+            font-size: 0.9rem;
+        }
+
+        .schedule-content {
+            flex: 1;
+        }
+
+        .schedule-place {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 3px;
+        }
+
+        .schedule-note {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* 旅館情報 */
+        .hotel-card {
+            background: linear-gradient(135deg, #fff 0%, #faf6f0 100%);
+            border: 2px solid var(--accent-color);
+        }
+
+        .hotel-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .hotel-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .hotel-info p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* グルメカード */
+        .gourmet-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gourmet-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 15px;
+        }
+
+        /* 持ち物リスト */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px dotted var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox.checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+        }
+
+        /* フッター */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+        }
+
+        .footer .message {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* 装飾 */
+        .divider {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+        }
+
+        /* 写真スタイル */
+        .photo-card {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card .photo-caption {
+            background: var(--card-bg);
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-top: none;
+        }
+
+        .photo-card .photo-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .photo-card .photo-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* マップスタイル */
+        .map-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .map-info {
+            padding: 15px;
+        }
+
+        .map-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* スポットリスト */
+        .spot-list {
+            list-style: none;
+        }
+
+        .spot-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .spot-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spot-number {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* 写真グリッド */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .photo-grid-item {
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-grid-item.large {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        /* スポット詳細カード */
+        .spot-detail-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .spot-detail-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .spot-detail-content {
+            padding: 20px;
+        }
+
+        .spot-detail-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spot-detail-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .spot-detail-meta {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+        }
+
+        /* 宿泊先ショーケース */
+        .hotel-showcase {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .hotel-hero {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .hotel-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hotel-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .hotel-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .hotel-content {
+            padding: 25px 20px;
+        }
+
+        .hotel-showcase-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .hotel-tagline {
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hotel-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hotel-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, #faf6f0 0%, #fff 100%);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+
+        .feature-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-text strong {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+        }
+
+        .feature-text span {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .hotel-highlights {
+            margin-bottom: 20px;
+        }
+
+        .highlight-item {
+            background: linear-gradient(135deg, #fff8e7 0%, #fff 100%);
+            border: 1px solid #f0c14b;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .highlight-label {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .highlight-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .hotel-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .info-icon {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1>草津温泉の旅</h1>
+            <p class="subtitle">〜 心ほどける湯けむり旅 〜</p>
+            <p class="date">2025.1.30 - 1.31</p>
+        </header>
+
+        <!-- タブナビゲーション -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="schedule">
+                <span>📅</span>
+                スケジュール
+            </button>
+            <button class="tab-btn" data-tab="spots">
+                <span>📍</span>
+                観光
+            </button>
+            <button class="tab-btn" data-tab="map">
+                <span>🗺️</span>
+                マップ
+            </button>
+            <button class="tab-btn" data-tab="gourmet">
+                <span>🍽️</span>
+                グルメ
+            </button>
+            <button class="tab-btn" data-tab="checklist">
+                <span>✓</span>
+                持ち物
+            </button>
+        </nav>
+
+        <!-- スケジュールタブ -->
+        <div id="schedule" class="tab-content active">
+            <!-- 旅の概要 -->
+            <section class="section">
+                <h2 class="section-title">📍 旅の概要</h2>
+                <div class="card">
+                    <p class="card-description">
+                        日本三名泉のひとつ、草津温泉へ。<br>
+                        湯畑の湯けむりに包まれながら、<br>
+                        ゆったりとした時間を過ごしましょう。
+                    </p>
+                    <div class="card-meta">
+                        🚗 東京 → 草津温泉（約3時間）
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <!-- スケジュール -->
+            <section class="section">
+                <h2 class="section-title">📅 スケジュール</h2>
+
+                <div class="schedule-day">
+                    <div class="day-header">🌸 1日目 - 1月30日（木）</div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">9:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">東京出発</p>
+                            <p class="schedule-note">関越道・渋川伊香保IC経由</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">12:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">草津温泉到着</p>
+                            <p class="schedule-note">ランチ＆散策</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">14:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">湯畑周辺散策</p>
+                            <p class="schedule-note">観光スポット巡り</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">15:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">ラビスタ草津ヒルズ チェックイン</p>
+                            <p class="schedule-note">温泉＆館内でゆっくり</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">18:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">夕食</p>
+                            <p class="schedule-note">旅館にて</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-day">
+                    <div class="day-header">🌿 2日目 - 1月31日（金）</div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">8:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">朝食</p>
+                            <p class="schedule-note">旅館にて</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">10:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">チェックアウト</p>
+                            <p class="schedule-note">周辺散策・お土産探し</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">12:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">ランチ</p>
+                            <p class="schedule-note">草津名物を堪能</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">14:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">草津温泉出発</p>
+                            <p class="schedule-note">東京へ</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-time">17:00</span>
+                        <div class="schedule-content">
+                            <p class="schedule-place">東京到着</p>
+                            <p class="schedule-note">おつかれさまでした♪</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <!-- 宿泊先 -->
+            <section class="section">
+                <h2 class="section-title">🏨 宿泊先</h2>
+
+                <div class="hotel-showcase">
+                    <div class="hotel-hero">
+                        <!-- 差し替え: images/hotel.jpg -->
+                        <img src="images/hotel.jpg" alt="ラビスタ草津ヒルズ">
+                        <div class="hotel-hero-overlay">
+                            <span class="hotel-badge">Today's Stay</span>
+                        </div>
+                    </div>
+
+                    <div class="hotel-content">
+                        <h3 class="hotel-showcase-name">ラビスタ草津ヒルズ</h3>
+                        <p class="hotel-tagline">〜 星空と温泉に癒される贅沢なひととき 〜</p>
+
+                        <div class="hotel-features">
+                            <div class="hotel-feature">
+                                <span class="feature-icon">♨️</span>
+                                <div class="feature-text">
+                                    <strong>天然温泉</strong>
+                                    <span>源泉かけ流し露天風呂</span>
+                                </div>
+                            </div>
+                            <div class="hotel-feature">
+                                <span class="feature-icon">🌙</span>
+                                <div class="feature-text">
+                                    <strong>星空テラス</strong>
+                                    <span>満天の星を眺める</span>
+                                </div>
+                            </div>
+                            <div class="hotel-feature">
+                                <span class="feature-icon">🍳</span>
+                                <div class="feature-text">
+                                    <strong>朝食ビュッフェ</strong>
+                                    <span>海鮮丼が人気！</span>
+                                </div>
+                            </div>
+                            <div class="hotel-feature">
+                                <span class="feature-icon">🛏️</span>
+                                <div class="feature-text">
+                                    <strong>快適な客室</strong>
+                                    <span>シモンズ製ベッド</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hotel-highlights">
+                            <div class="highlight-item">
+                                <span class="highlight-label">おすすめポイント</span>
+                                <p>ラビスタ自慢の「星空テラス」から眺める夜空は格別。冬の澄んだ空気の中、温泉に浸かりながら満天の星を眺められます。</p>
+                            </div>
+                        </div>
+
+                        <div class="hotel-info-grid">
+                            <div class="info-item">
+                                <span class="info-icon">📍</span>
+                                <span>群馬県吾妻郡草津町草津226</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">🚗</span>
+                                <span>湯畑まで徒歩約10分</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">🕐</span>
+                                <span>IN 15:00 / OUT 10:00</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">🅿️</span>
+                                <span>無料駐車場完備</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- フッター -->
+            <footer class="footer">
+                <p class="message">素敵な旅になりますように ✿</p>
+                <p>Happy Birthday Trip 🎂</p>
+            </footer>
+        </div>
+
+        <!-- 観光スポットタブ -->
+        <div id="spots" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">📸 草津温泉の見どころ</h2>
+
+                <!-- 写真グリッド（差し替え: images/yubatake.jpg, images/nishi.jpg, images/netsunoyu.jpg） -->
+                <div class="photo-grid">
+                    <div class="photo-grid-item large">
+                        <img src="images/yubatake.jpg" alt="湯畑">
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/nishi.jpg" alt="西の河原公園">
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="images/netsunoyu.jpg" alt="熱乃湯">
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <!-- スポット詳細 -->
+            <section class="section">
+                <h2 class="section-title">🎯 観光スポット</h2>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/yubatake.jpg -->
+                    <img src="images/yubatake.jpg" alt="湯畑">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">♨️ 湯畑</h3>
+                        <p class="spot-detail-desc">
+                            草津温泉のシンボル。毎分4,000リットルの温泉が湧き出す様子は圧巻。
+                            夜はライトアップされて幻想的な雰囲気に。湯の花を採取する木樋が並ぶ景観は写真映え間違いなし。
+                        </p>
+                        <p class="spot-detail-meta">📍 草津温泉街の中心 / 見学自由</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/nishi.jpg -->
+                    <img src="images/nishi.jpg" alt="西の河原公園">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">🏔️ 西の河原公園</h3>
+                        <p class="spot-detail-desc">
+                            温泉が川となって流れる幻想的な公園。至る所から温泉が湧き出し、
+                            冬でも湯気が立ち上る神秘的な光景が広がります。
+                            広大な露天風呂「西の河原露天風呂」も人気。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑から徒歩15分 / 入園無料（露天風呂は有料）</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/netsunoyu.jpg -->
+                    <img src="images/netsunoyu.jpg" alt="熱乃湯">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">🎭 熱乃湯（湯もみショー）</h3>
+                        <p class="spot-detail-desc">
+                            草津名物「湯もみ」を見学できる施設。
+                            「草津よいとこ一度はおいで〜」の歌と共に行われる伝統的な湯もみは必見。
+                            体験コーナーもあります。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑前 / 有料（大人600円）</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/kousenji.jpg -->
+                    <img src="images/kousenji.jpg" alt="光泉寺">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">⛩️ 光泉寺</h3>
+                        <p class="spot-detail-desc">
+                            湯畑を見下ろす高台にある古刹。
+                            石段を登ると草津温泉街を一望できる絶景スポット。
+                            縁結びのパワースポットとしても知られています。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑から徒歩3分 / 参拝自由</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p class="message">思い出の写真をたくさん撮ろう ✿</p>
+            </footer>
+        </div>
+
+        <!-- マップタブ -->
+        <div id="map" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">🗺️ 湯畑周辺マップ</h2>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3202.8!2d138.596!3d36.621!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601dd3e7f0c5e8e1%3A0x1234567890abcdef!2z6I2J5rSl5rip5rOJ5rmv55Ww!5e0!3m2!1sja!2sjp!4v1234567890"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="map-info">
+                        <h3 class="map-title">📍 主要スポット</h3>
+                        <ul class="spot-list">
+                            <li>
+                                <span class="spot-number">1</span>
+                                湯畑（草津温泉の中心）
+                            </li>
+                            <li>
+                                <span class="spot-number">2</span>
+                                熱乃湯（湯もみショー）
+                            </li>
+                            <li>
+                                <span class="spot-number">3</span>
+                                光泉寺（高台の絶景スポット）
+                            </li>
+                            <li>
+                                <span class="spot-number">4</span>
+                                西の河原公園（徒歩15分）
+                            </li>
+                            <li>
+                                <span class="spot-number">5</span>
+                                西の河原露天風呂
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <section class="section">
+                <h2 class="section-title">🏨 宿泊先マップ</h2>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3202.5!2d138.594!3d36.623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601dd3e7a1234567%3A0xabcdef1234567890!2z44Op44OT44K544K_6I2J5rSl44OS44Or44K6!5e0!3m2!1sja!2sjp!4v1234567890"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="map-info">
+                        <h3 class="map-title">🏨 ラビスタ草津ヒルズ</h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 8px;">
+                            📍 群馬県吾妻郡草津町草津226<br>
+                            🚗 湯畑まで徒歩約10分
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <section class="section">
+                <h2 class="section-title">🚗 アクセス情報</h2>
+                <div class="card">
+                    <h3 class="card-title">🛣️ 東京からのルート</h3>
+                    <p class="card-description">
+                        <strong>関越自動車道経由（約3時間）</strong><br><br>
+                        東京 → 練馬IC<br>
+                        ↓ 関越自動車道<br>
+                        渋川伊香保IC<br>
+                        ↓ 国道353号・292号<br>
+                        草津温泉
+                    </p>
+                    <div class="card-meta">
+                        💡 冬季はスタッドレスタイヤ必須！
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p class="message">迷ったらこのマップを見てね ✿</p>
+            </footer>
+        </div>
+
+        <!-- グルメタブ -->
+        <div id="gourmet" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">🍽️ グルメスポット</h2>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/soba.jpg -->
+                    <img src="images/soba.jpg" alt="蕎麦">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">🍜 三國家</h3>
+                        <p class="spot-detail-desc">
+                            草津で人気のそば処。地元産のそば粉を使った手打ちそばが絶品。
+                            天ぷらそばや鴨南蛮が特に人気。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑近く / ランチにおすすめ</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/cafe.jpg -->
+                    <img src="images/cafe.jpg" alt="カフェ">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">☕ 茶房 ぐーてらいぜ</h3>
+                        <p class="spot-detail-desc">
+                            温泉街にある落ち着いたカフェ。
+                            自家焙煎コーヒーと手作りケーキで散策の休憩にぴったり。
+                        </p>
+                        <p class="spot-detail-meta">📍 西の河原通り / カフェタイムに</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/manjyu.jpg -->
+                    <img src="images/manjyu.jpg" alt="まんじゅう">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">🍡 温泉まんじゅう</h3>
+                        <p class="spot-detail-desc">
+                            草津名物の温泉まんじゅう。湯畑周辺に複数のお店があり、
+                            蒸したてを食べ歩きできます。お土産にも最適。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑周辺各所 / 食べ歩き</p>
+                    </div>
+                </div>
+
+                <div class="spot-detail-card">
+                    <!-- 差し替え: images/pudding.jpg -->
+                    <img src="images/pudding.jpg" alt="プリン">
+                    <div class="spot-detail-content">
+                        <h3 class="spot-detail-title">🍮 草津温泉プリン</h3>
+                        <p class="spot-detail-desc">
+                            温泉街で人気のスイーツ。なめらかな食感と濃厚な味わいが特徴。
+                            カップも可愛くてインスタ映え。
+                        </p>
+                        <p class="spot-detail-meta">📍 湯畑周辺 / スイーツ</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider">❀ ❀ ❀</div>
+
+            <section class="section">
+                <h2 class="section-title">🎁 お土産</h2>
+
+                <div class="card">
+                    <h3 class="card-title">🍪 おすすめお土産</h3>
+                    <ul class="spot-list">
+                        <li>
+                            <span class="spot-number">1</span>
+                            温泉まんじゅう（定番！）
+                        </li>
+                        <li>
+                            <span class="spot-number">2</span>
+                            湯の花（入浴剤として使える）
+                        </li>
+                        <li>
+                            <span class="spot-number">3</span>
+                            草津温泉たまご
+                        </li>
+                        <li>
+                            <span class="spot-number">4</span>
+                            花いんげん甘納豆
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p class="message">美味しいもの、いっぱい食べよう ✿</p>
+            </footer>
+        </div>
+
+        <!-- 持ち物タブ -->
+        <div id="checklist" class="tab-content">
+            <section class="section">
+                <h2 class="section-title">🎒 持ち物チェックリスト</h2>
+
+                <div class="card">
+                    <h3 class="card-title">👕 衣類</h3>
+                    <ul class="checklist">
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>着替え（1日分）</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>防寒着・ダウンジャケット</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>マフラー・手袋・ニット帽</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>厚手の靴下</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>パジャマ（旅館にもあり）</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🧴 洗面用具</h3>
+                    <ul class="checklist">
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>歯ブラシ・歯磨き粉</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>スキンケア用品</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>メイク用品</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>ヘアブラシ</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">📱 貴重品・電子機器</h3>
+                    <ul class="checklist">
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>スマートフォン</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>充電器・モバイルバッテリー</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>カメラ</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>運転免許証</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>保険証</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>現金（温泉街は現金のみのお店も）</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>クレジットカード</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">💊 その他</h3>
+                    <ul class="checklist">
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>常備薬</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>リップクリーム（乾燥対策）</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>ハンドクリーム</li>
+                        <li><span class="checkbox" onclick="this.classList.toggle('checked')"></span>エコバッグ（お土産用）</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background: #fff8e7; border-color: #f0c14b;">
+                    <h3 class="card-title">⚠️ 冬の草津の注意点</h3>
+                    <p class="card-description">
+                        ・1月の草津は氷点下になることも<br>
+                        ・スタッドレスタイヤ必須！<br>
+                        ・防寒対策は万全に<br>
+                        ・足元は滑りにくい靴で
+                    </p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p class="message">準備万端で出発しよう ✿</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // タブ切り替え
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // すべてのタブボタンから active を削除
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                // クリックされたボタンに active を追加
+                btn.classList.add('active');
+
+                // すべてのタブコンテンツを非表示
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // 対応するタブコンテンツを表示
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+
+                // ページトップにスクロール
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // チェックリストの状態をローカルストレージに保存
+        document.querySelectorAll('.checkbox').forEach((checkbox, index) => {
+            // ページ読み込み時に状態を復元
+            const saved = localStorage.getItem(`checkbox-${index}`);
+            if (saved === 'true') {
+                checkbox.classList.add('checked');
+            }
+
+            // クリック時に状態を保存
+            checkbox.addEventListener('click', () => {
+                const isChecked = checkbox.classList.contains('checked');
+                localStorage.setItem(`checkbox-${index}`, isChecked);
+            });
+        });
+    </script>
+</body>
+</html>
